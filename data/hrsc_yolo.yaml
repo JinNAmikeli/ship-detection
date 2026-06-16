@@ -1,0 +1,20 @@
+
+path: G:/bs/yolov5-pyqt5-multi_boat_detect/boat_dataset-xml-txt/boat_dataset-xml-txt/data  # 替换为实际路径
+
+train: train
+val: val
+
+# 类别数量
+nc: 10
+# Classes
+names:
+  0: fanchuan
+  1: person
+  2: otherboat
+  3: youlun
+  4: airplane
+  5: warship
+  6: yacht
+  7: Cargoship
+  8: bird
+  9: fish
