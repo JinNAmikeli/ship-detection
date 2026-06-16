@@ -18,36 +18,38 @@ pip install -r requirements.txt
 
 ```
 .
-├── detect.py                 # 目标检测推理
-├── train.py                  # 模型训练
-├── val.py                    # 模型验证
-├── export.py                 # 模型导出（ONNX/TensorRT 等）
-├── benchmarks.py             # 性能测试
+├── detect.py                     # 目标检测推理（核心入口）
+├── train.py                      # 模型训练
+├── val.py                        # 模型验证
+├── hubconf.py                    # PyTorch Hub 接口
 │
-├── models/                   # 模型定义
-│   ├── common.py             # 网络模块
-│   ├── yolo.py               # YOLOv5 架构
-│   ├── hub/                  # 预定义模型配置
-│   └── segment/              # 分割模型配置
+├── models/                       # 模型定义
+│   ├── common.py                 # 网络模块
+│   ├── yolo.py                   # YOLOv5 架构
+│   ├── hub/                      # 预定义模型配置
+│   └── segment/                  # 分割模型配置
 │
-├── utils/                    # 工具函数
-│   ├── dataloaders.py        # 数据加载
-│   ├── augmentations.py      # 数据增强
-│   ├── general.py            # 通用工具
-│   ├── plots.py              # 可视化
-│   └── loss.py               # 损失函数
+├── utils/                        # 工具函数
+│   ├── dataloaders.py            # 数据加载
+│   ├── augmentations.py          # 数据增强
+│   ├── general.py                # 通用工具
+│   ├── plots.py                  # 可视化
+│   └── loss.py                   # 损失函数
 │
-├── data/                     # 数据配置
-│   ├── hrsc_yolo.yaml        # 本项目数据集配置
-│   └── hyps/                 # 超参数配置
+├── data/                         # 数据配置
+│   ├── hrsc_yolo.yaml            # 本项目数据集配置
+│   └── hyps/                     # 超参数配置
 │
-├── classify/                 # 分类任务
-├── segment/                  # 分割任务
-├── scripts/                  # 辅助脚本
-│   ├── calc_anchors.py       # 锚框计算
-│   └── extract_annotations.py # 标注提取
+├── classify/                     # 分类任务
+├── segment/                      # 分割任务
 │
-└── requirements.txt          # 依赖列表
+├── scripts/                      # 辅助脚本
+│   ├── export.py                 # 模型导出（ONNX / TensorRT）
+│   ├── benchmarks.py             # 性能测试
+│   ├── calc_anchors.py           # 锚框计算
+│   └── extract_annotations.py    # 标注提取
+│
+└── requirements.txt              # 依赖列表
 ```
 
 ## 检测类别（10 类）
@@ -114,8 +116,8 @@ python train.py --data data/hrsc_yolo.yaml --weights yolov5s.pt --batch 16 --epo
 
 ```bash
 # 导出 ONNX
-python export.py --weights best.pt --include onnx --img 640
+python scripts/export.py --weights best.pt --include onnx --img 640
 
 # 导出 TensorRT（GPU 加速）
-python export.py --weights best.pt --include engine --device 0
+python scripts/export.py --weights best.pt --include engine --device 0
 ```
